@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MediVisil</title>
+
+  <!-- Lightbox (para ampliar imagens) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox-plus-jquery.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f9ff;
+      color: #333;
+    }
+
+    header {
+      background-color: #2e86c1;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    nav {
+      background: #145a86;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ffdd57;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+
+    .medicamento, .exemplo-aprazamento {
+      background: white;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+    }
+
+    .medicamento:hover, .exemplo-aprazamento:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+      color: #2e86c1;
+      margin: 0 0 8px 0;
+      font-size: 1.15rem;
+    }
+
+    .dose {
+      display: inline-block;
+      background: #e6f0ff;
+      color: #2e86c1;
+      font-weight: bold;
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    p { margin: 6px 0; line-height: 1.35; }
+
+    .preview {
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      width: 160px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      background: white;
+    }
+
+    .preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .medicamento:hover .preview,
+    .exemplo-aprazamento:hover .preview {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    @media (max-width: 640px) {
+      .preview {
+        position: static;
+        width: 100%;
+        margin-top: 10px;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      background: #2e86c1;
+      color: white;
+      margin-top: 20px;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.12);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MediVisil</h1>
+    <p style="margin:6px 0 0;">Medicamentos: organização de doses, aprazamento e preparo</p>
+  </header>
+
+  <nav>
+    <a href="#medicamentos">Medicamentos</a>
+    <a href="#aprazamento">Exemplo de Aprazamento</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <div class="container" id="medicamentos">
+    <!-- CLINDAMICINA -->
+    <div class="medicamento" id="clindamicina">
+      <h2>Clindamicina</h2>
+      <p class="dose">💉 Dose: 600 mg (≈ 5 ml)</p>
+      <p><strong>Aprazamento (exemplo):</strong> 12/12 h — Via IV</p>
+      <p><strong>Preparo / Diluição (exemplo):</strong> Diluir em 100 ml de SF 0,9% e infundir em 30 minutos.</p>
+      <div class="preview">
+        <a href="imagens/clindamicina.jpg.jpg" data-lightbox="medicamentos" data-title="Clindamicina">
+          <img src="imagens/clindamicina.jpg.jpg" alt="Imagem da Clindamicina">
+        </a>
+      </div>
+    </div>
+
+    <!-- DIPIRONA -->
+    <div class="medicamento" id="dipirona">
+      <h2>Dipirona</h2>
+      <p class="dose">💉 Dose: 1 g (2 ml)</p>
+      <p><strong>Aprazamento (exemplo):</strong> 6/6 h — Via IV</p>
+      <p><strong>Preparo / Diluição (exemplo):</strong> Diluir em 100 ml de SF 0,9% e administrar em 20 minutos.</p>
+      <div class="preview">
+        <a href="imagens/dipirona.jpg.jpg" data-lightbox="medicamentos" data-title="Dipirona">
+          <img src="imagens/dipirona.jpg.jpg" alt="Imagem da Dipirona">
+        </a>
+      </div>
+    </div>
+
+    <!-- NAUSEDRON -->
+    <div class="medicamento" id="nausedron">
+      <h2>Nausedron (Ondansetrona)</h2>
+      <p class="dose">💉 Dose: 8 mg (4 ml)</p>
+      <p><strong>Aprazamento (exemplo):</strong> 8/8 h — Via IV</p>
+      <p><strong>Preparo / Diluição (exemplo):</strong> Diluir em 50 ml de SF 0,9% e infundir em 15 minutos.</p>
+      <div class="preview">
+        <a href="imagens/nausedron.jpg.jpg" data-lightbox="medicamentos" data-title="Nausedron">
+          <img src="imagens/nausedron.jpg.jpg" alt="Imagem do Nausedron">
+        </a>
+      </div>
+    </div>
+
+    <!-- DECADRON -->
+    <div class="medicamento" id="decadron">
+      <h2>Decadron (Dexametasona)</h2>
+      <p class="dose">💉 Dose: 4 mg (1 ml)</p>
+      <p><strong>Aprazamento (exemplo):</strong> 24/24 h — Via IV</p>
+      <p><strong>Preparo / Diluição (exemplo):</strong> Diluir em 50 ml de SF 0,9% e administrar lentamente.</p>
+      <div class="preview">
+        <a href="imagens/decadron.jpg.jpg" data-lightbox="medicamentos" data-title="Decadron">
+          <img src="imagens/decadron.jpg.jpg" alt="Imagem do Decadron">
+        </a>
+      </div>
+    </div>
+
+    <!-- CEFTRIAXONA -->
+    <div class="medicamento" id="ceftriaxona">
+      <h2>Ceftriaxona</h2>
+      <p class="dose">💉 Dose: 1 g (pó liófilo)</p>
+      <p><strong>Aprazamento (exemplo):</strong> 24/24 h — Via IV</p>
+      <p><strong>Preparo / Diluição (exemplo):</strong> Reconstituir com 10 ml de AD e diluir em 100 ml de SF 0,9%; infundir em 30 minutos.</p>
+      <div class="preview">
+        <a href="imagens/ceftriaxona.jpg.jpg" data-lightbox="medicamentos" data-title="Ceftriaxona">
+          <img src="imagens/ceftriaxona.jpg.jpg" alt="Imagem da Ceftriaxona">
+        </a>
+      </div>
+    </div>
+
+    <!-- INSULINA -->
+    <div class="medicamento" id="insulina">
+      <h2>Insulina (NPH + Regular)</h2>
+      <p class="dose">💉 Dose: conforme prescrição médica (exemplo: 30UI NPH + 10UI Regular)</p>
+      <p><strong>Aprazamento (exemplo):</strong> 8/8 h — Via SC</p>
+      <p><strong>Preparo / Mistura (exemplo):</strong> Aspirar primeiro a insulina de ação rápida (Regular) e depois a NPH. Total conforme prescrição.</p>
+      <div class="preview">
+        <a href="imagens/insulina.jpg.png" data-lightbox="medicamentos" data-title="Preparo de Insulina (NPH + Regular)">
+          <img src="imagens/insulina.jpg.png" alt="Imagem de preparo de Insulina">
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOVA SEÇÃO: EXEMPLO DE APRAZAMENTO -->
+  <div class="container" id="aprazamento">
+    <div class="exemplo-aprazamento" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+      <div style="flex: 1 1 55%;">
+        <h2>📋 Exemplo de Aprazamento</h2>
+        <p>Modelo de aprazamento de medicações — utilizado como referência para o planejamento de horários e organização de doses.</p>
+      </div>
+      <div class="preview" style="flex: 1 1 40%; visibility: visible; opacity: 1; position: static; max-width: 380px;">
+        <a href="imagens/exemplo de aprazamento.jpg.jpg" data-lightbox="aprazamento" data-title="Exemplo de Aprazamento">
+          <img src="imagens/exemplo de aprazamento.jpg.jpg" alt="Exemplo de Aprazamento" style="width: 100%; border-radius: 8px;">
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 MediVisil - Curso Técnico
+  </footer>
+</body>
+</html>
